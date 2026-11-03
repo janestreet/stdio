@@ -24,7 +24,11 @@ val create : ?binary:bool (** defaults to [true] *) -> string -> t
 
 (** [with_file ~f fname] executes [~f] on the open channel from [fname], and closes it
     afterwards. *)
-val with_file : ?binary:bool (** defaults to [true] *) -> string -> f:(t -> 'a) -> 'a
+val with_file
+  :  ?binary:bool (** defaults to [true] *)
+  -> string
+  -> f:(t -> 'a) @ local
+  -> 'a
 
 (** [close t] closes [t], or does nothing if [t] is already closed, and may raise an
     exception. *)
